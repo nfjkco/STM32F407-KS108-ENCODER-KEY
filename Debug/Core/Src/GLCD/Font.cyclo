@@ -1,0 +1,17 @@
+../Core/Src/GLCD/Font.c:54:6:PutCharEN	28
+../Core/Src/GLCD/Font.c:189:6:PutCharPE	21
+../Core/Src/GLCD/Font.c:309:14:CalcTextWidthEN	11
+../Core/Src/GLCD/Font.c:348:14:CalcTextWidthPE	41
+../Core/Src/GLCD/Font.c:513:14:CalcTextWidth	2
+../Core/Src/GLCD/Font.c:526:14:CalcTextHeight	1
+../Core/Src/GLCD/Font.c:531:7:convert_UTF8toASCII	3
+../Core/Src/GLCD/Font.c:547:7:find_ascii	23
+../Core/Src/GLCD/Font.c:627:6:PutsPE	40
+../Core/Src/GLCD/Font.c:775:6:SetFont	1
+../Core/Src/GLCD/Font.c:788:6:SetLetter	2
+../Core/Src/GLCD/Font.c:798:6:SetLine	2
+../Core/Src/GLCD/Font.c:810:6:PutChar	2
+../Core/Src/GLCD/Font.c:819:6:Puts	3
+../Core/Src/GLCD/Font.c:836:6:PutText	11
+../Core/Src/GLCD/Font.c:889:6:TextBox	9
+../Core/Src/GLCD/Font.c:942:15:Bit_Is_Set	2
