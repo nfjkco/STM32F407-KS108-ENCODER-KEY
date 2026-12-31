@@ -1,5 +1,6 @@
 "./Core/Src/GLCD/Font.o"
 "./Core/Src/GLCD/KS108.o"
+"./Core/Src/LCD_Test.o"
 "./Core/Src/main.o"
 "./Core/Src/stm32f4xx_hal_msp.o"
 "./Core/Src/stm32f4xx_it.o"

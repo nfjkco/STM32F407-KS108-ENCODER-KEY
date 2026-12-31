@@ -165,14 +165,14 @@
 		<project id="STM32_KS108_LCD.null.1018934425" name="STM32_KS108_LCD"/>
 	</storageModule>
 	<storageModule moduleId="org.eclipse.cdt.core.LanguageSettingsProviders"/>
+	<storageModule moduleId="org.eclipse.cdt.make.core.buildtargets"/>
 	<storageModule moduleId="scannerConfiguration">
 		<autodiscovery enabled="true" problemReportingEnabled="true" selectedProfileId=""/>
-		<scannerConfigBuildInfo instanceId="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.release.1613333092;com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.release.1613333092.;com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.1939276389;com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.input.c.812999871">
+		<scannerConfigBuildInfo instanceId="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.release.1670535520;com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.release.1670535520.;com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.2060145276;com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.input.c.570893841">
 			<autodiscovery enabled="false" problemReportingEnabled="true" selectedProfileId=""/>
 		</scannerConfigBuildInfo>
-		<scannerConfigBuildInfo instanceId="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1596491055;com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.1596491055.;com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.1626229319;com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.input.c.1010575170">
+		<scannerConfigBuildInfo instanceId="com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.240169208;com.st.stm32cube.ide.mcu.gnu.managedbuild.config.exe.debug.240169208.;com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.105314884;com.st.stm32cube.ide.mcu.gnu.managedbuild.tool.c.compiler.input.c.1351152645">
 			<autodiscovery enabled="false" problemReportingEnabled="true" selectedProfileId=""/>
 		</scannerConfigBuildInfo>
 	</storageModule>
-	<storageModule moduleId="org.eclipse.cdt.make.core.buildtargets"/>
 </cproject>
