@@ -5,25 +5,25 @@
 #include "GLCD/KS108.h"
 
 //کاراکترهای سفارشی زیر فقط در فونت 8*8 وجود دارند
-#define ant 		  0xa3
-#define ant1 		  0x99
-#define ant2 		  0xa4
-#define ant3 		  0xa8
-#define ant4 		  0xaa
-#define bat 		  0xac
-#define bat1 		  0xad
-#define bat2 		  0xaf
-#define bat3 		  0xb2
-#define like 		  0x88
-#define unlike 		  0x89
-#define alarm 		  0x8b
-#define speaker 	  0x8f
-#define music 		  0x91
-#define plugin 		  0x92
-#define temp 		  0x93
-#define hum 		  0x94
-#define lock 		  0xa6
-#define unlock 		  0xa7
+#define ant           0xa3
+#define ant1          0x99
+#define ant2          0xa4
+#define ant3          0xa8
+#define ant4          0xaa
+#define bat           0xac
+#define bat1          0xad
+#define bat2          0xaf
+#define bat3          0xb2
+#define like          0x88
+#define unlike        0x89
+#define alarm         0x8b
+#define speaker       0x8f
+#define music         0x91
+#define plugin        0x92
+#define temp          0x93
+#define hum           0x94
+#define lock          0xa6
+#define unlock        0xa7
 
 static char buffer[50];
 
@@ -162,4 +162,56 @@ void LCD_Test_Run(void)
     HAL_Delay(10);
   }
   HAL_Delay(1000);
+}
+
+/* تست جدید: نمایش ردیف‌به‌ردیف کاراکترها، یک بار پس از هر ریست */
+void LCD_Test_Cells(void)
+{
+  static bool finished = false;
+  static const unsigned char chars[] =
+      "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+  const unsigned int count = sizeof(chars) - 1U;
+  const unsigned int text_y = (__KS108_Screen_Height - 8U) / 2U;
+  unsigned int index = 0;
+
+  if (finished) {
+    return;
+  }
+
+  SetFont(AF8x8);
+  LcdFontXScale(1);
+  LcdFontYScale(1);
+  LcdFontFixed(0);
+  LcdRot(0);
+  LcdReverse(0);
+  SetFgColor(BLACK);
+  SetBkColor(WHITE);
+
+  KS108_Clear();
+  SetLetter(P_LETTER);
+  PutText(0, text_y, GetMaxX(), GetMaxY(), "تست ال سی دی", ALINE_CENTER);
+  KS108_Screen_Update();
+  HAL_Delay(3000);
+
+  KS108_Clear();
+  SetLetter(E_LETTER);
+  for (unsigned int y = 0; y < __KS108_Screen_Height; y += 8U) {
+    for (unsigned int x = 0; x < __KS108_Screen_Width; x += 8U) {
+      SetCursor(x, y);
+      PutChar(chars[index]);
+      KS108_Screen_Update();
+      HAL_Delay(60);
+
+      if (++index == count) {
+        index = 0;
+      }
+    }
+  }
+
+  KS108_Clear();
+  SetLetter(P_LETTER);
+  PutText(0, text_y, GetMaxX(), GetMaxY(), "تست تمام شد", ALINE_CENTER);
+  KS108_Screen_Update();
+
+  finished = true;
 }
