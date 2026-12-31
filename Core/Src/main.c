@@ -91,6 +91,7 @@ int main(void)
   /* USER CODE BEGIN 2 */
   KS108_Init();
     KS108_Clear();
+  LCD_Test_Cells();
 
   /* USER CODE END 2 */
 
@@ -98,15 +99,17 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-	  HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_1);
-	  HAL_Delay(100);
-	  HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_1);
-	  HAL_Delay(100);
-	  HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_1);
-	  HAL_Delay(100);
+    static uint32_t last_led_toggle = 0;
+    uint32_t now = HAL_GetTick();
 
-	  //LCD_Test_Run();
-LCD_Test_Cells();
+    if ((uint32_t)(now - last_led_toggle) >= 100U) {
+      last_led_toggle = now;
+      HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
+    }
+
+    //LCD_Test_Run();   // دموی قبلی، همچنان غیرفعال
+    LCD_Encoder_Run();
+
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
