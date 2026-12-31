@@ -106,7 +106,7 @@ int main(void)
 	  HAL_Delay(100);
 
 	  //LCD_Test_Run();
-
+LCD_Test_Cells();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
