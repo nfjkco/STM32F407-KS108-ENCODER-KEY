@@ -3,6 +3,7 @@
 #include "GLCD/AF8x8.h"
 #include "GLCD/bitmap.h"
 #include "GLCD/KS108.h"
+#include "main.h"
 
 //کاراکترهای سفارشی زیر فقط در فونت 8*8 وجود دارند
 #define ant           0xa3
@@ -212,6 +213,124 @@ void LCD_Test_Cells(void)
   SetLetter(P_LETTER);
   PutText(0, text_y, GetMaxX(), GetMaxY(), "تست تمام شد", ALINE_CENTER);
   KS108_Screen_Update();
+  HAL_Delay(1000);
+  KS108_Clear();
+  KS108_Screen_Update();
 
   finished = true;
+}
+void LCD_Encoder_Run(void)
+{
+  /* A = PA3, B = PA4. Four valid transitions per detent. */
+  enum { STEPS_PER_CLICK = 4, BUTTON_DEBOUNCE_MS = 25, LCD_REFRESH_MS = 30 };
+
+  static const int8_t transition[16] = {
+     0, -1, +1,  0,
+    +1,  0,  0, -1,
+    -1,  0,  0, +1,
+     0, +1, -1,  0
+  };
+
+  static bool initialized = false;
+  static bool redraw = true;
+  static uint8_t previous_ab;
+  static int8_t steps = 0;
+
+  static GPIO_PinState button_raw;
+  static GPIO_PinState button_stable;
+  static uint32_t button_changed_at;
+  static uint32_t last_refresh;
+
+  static int32_t value = 0;          /* V1 */
+  static uint32_t press_count = 0;  /* V2 */
+  static int32_t saved_value = 0;    /* V3 */
+
+  uint32_t now = HAL_GetTick();
+  uint8_t a = (HAL_GPIO_ReadPin(Up_Encoder_GPIO_Port,
+                               Up_Encoder_Pin) == GPIO_PIN_SET);
+  uint8_t b = (HAL_GPIO_ReadPin(Down_Encoder_GPIO_Port,
+                               Down_Encoder_Pin) == GPIO_PIN_SET);
+  uint8_t ab = (uint8_t)((a << 1) | b);
+  GPIO_PinState button = HAL_GPIO_ReadPin(ON_Encoder_GPIO_Port,
+                                         ON_Encoder_Pin);
+
+  if (!initialized) {
+    previous_ab = ab;
+    button_raw = button;
+    button_stable = button;
+    button_changed_at = now;
+    last_refresh = now - LCD_REFRESH_MS;
+    initialized = true;
+  }
+
+  if (ab != previous_ab) {
+    int8_t delta = transition[(previous_ab << 2) | ab];
+    previous_ab = ab;
+
+    if (delta == 0) {
+      /* Both bits changed: discard the incomplete step. */
+      steps = 0;
+    } else {
+      steps += delta;
+
+      if (steps >= STEPS_PER_CLICK) {
+        steps = 0;
+        if (value < INT32_MAX) {
+          ++value;
+          redraw = true;
+        }
+      } else if (steps <= -STEPS_PER_CLICK) {
+        steps = 0;
+        if (value > INT32_MIN) {
+          --value;
+          redraw = true;
+        }
+      }
+    }
+  }
+
+  /* PB0 is active-low. Accept only a stable press or release. */
+  if (button != button_raw) {
+    button_raw = button;
+    button_changed_at = now;
+  }
+
+  if (button_raw != button_stable &&
+      (uint32_t)(now - button_changed_at) >= BUTTON_DEBOUNCE_MS) {
+    button_stable = button_raw;
+
+    if (button_stable == GPIO_PIN_RESET) {
+      saved_value = value;
+      if (press_count < UINT32_MAX) {
+        ++press_count;
+      }
+      redraw = true;
+    }
+  }
+
+  if (redraw && (uint32_t)(now - last_refresh) >= LCD_REFRESH_MS) {
+    char line[24];
+
+    KS108_Clear();
+    SetFont(AF8x8);
+    SetLetter(E_LETTER);
+    LcdFontXScale(1);
+    LcdFontYScale(1);
+    LcdFontFixed(0);
+    LcdRot(0);
+    LcdReverse(0);
+
+    snprintf(line, sizeof(line), "V1: %ld", (long)value);
+    DrawString(0, 0, line, BLACK, WHITE);
+
+    snprintf(line, sizeof(line), "V2: %lu", (unsigned long)press_count);
+    DrawString(2, 0, line, BLACK, WHITE);
+
+    snprintf(line, sizeof(line), "V3: %ld", (long)saved_value);
+    DrawString(4, 0, line, BLACK, WHITE);
+
+    KS108_Screen_Update();
+    last_refresh = HAL_GetTick();
+    redraw = false;
+  }
 }
