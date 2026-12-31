@@ -105,7 +105,7 @@ int main(void)
 	  HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_1);
 	  HAL_Delay(100);
 
-	  LCD_Test_Run();
+	  //LCD_Test_Run();
 
     /* USER CODE END WHILE */
 
