@@ -3,5 +3,6 @@
 
 void LCD_Test_Run(void);
 void LCD_Test_Cells(void);
+void LCD_Encoder_Run(void);
 
 #endif /* LCD_TEST_H */
